@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Jam Digital Modern</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.clock {
+    background: rgba(0,0,0,0.4);
+    padding: 30px 50px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,255,255,0.4);
+}
+
+.time {
+    font-size: 64px;
+    letter-spacing: 4px;
+}
+
+.seconds {
+    font-size: 28px;
+    color: #00ffff;
+}
+
+.ampm {
+    font-size: 24px;
+    margin-left: 10px;
+}
+
+.date {
+    margin-top: 10px;
+    font-size: 20px;
+    color: #ccc;
+}
+</style>
+</head>
+
+<body>
+<div class="clock">
+    <div class="time">
+        <span id="jam">00</span>:
+        <span id="menit">00</span>:
+        <span class="seconds" id="detik">00</span>
+        <span class="ampm" id="ampm">AM</span>
+    </div>
+    <div class="date" id="tanggal">Loading...</div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let s = now.getSeconds();
+
+    let ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+
+    h = h < 10 ? "0"+h : h;
+    m = m < 10 ? "0"+m : m;
+    s = s < 10 ? "0"+s : s;
+
+    const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+    document.getElementById("jam").innerText = h;
+    document.getElementById("menit").innerText = m;
+    document.getElementById("detik").innerText = s;
+    document.getElementById("ampm").innerText = ampm;
+
+    document.getElementById("tanggal").innerText =
+        hari[now.getDay()] + ", " +
+        now.getDate() + " " +
+        bulan[now.getMonth()] + " " +
+        now.getFullYear();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+</body>
+</html>
